@@ -102,7 +102,6 @@ payload:
   - DOMAIN-SUFFIX,javhd.com
   - DOMAIN-SUFFIX,tokyo-hot.com
   - DOMAIN,hgamefree.info
-  - DOMAIN-SUFFIX,kemono.party
   - DOMAIN-SUFFIX,fanbox.cc
 
   - PROCESS-NAME,PikPak.exe
