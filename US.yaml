@@ -3,5 +3,9 @@ payload:
   - DOMAIN-SUFFIX,totalwine.com
   - DOMAIN-SUFFIX,experian.com
   - DOMAIN-SUFFIX,whitepages.com
+
+  #Firearms
   - DOMAIN-SUFFIX,cajungunworks.com
   - DOMAIN-SUFFIX,benstoegerproshop.com
+  - DOMAIN-SUFFIX,shootersconnectionstore.com
+  - DOMAIN-SUFFIX,gunprime.com
