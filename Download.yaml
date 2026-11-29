@@ -10,5 +10,6 @@ payload:
   - DOMAIN-SUFFIX,mega.nz
   - DOMAIN-SUFFIX,pixeldrain.com
   - DOMAIN-SUFFIX,gofile.io
+  - DOMAIN-SUFFIX,hath.network
 
   - PROCESS-NAME,JDownloader2.exe
