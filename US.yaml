@@ -5,6 +5,8 @@ payload:
   - DOMAIN-SUFFIX,whitepages.com
 
   #Firearms
+  - DOMAIN-SUFFIX,primaryarms.com
+  - DOMAIN-SUFFIX,criterionbarrels.com
   - DOMAIN-SUFFIX,cajungunworks.com
   - DOMAIN-SUFFIX,benstoegerproshop.com
   - DOMAIN-SUFFIX,shootersconnectionstore.com
