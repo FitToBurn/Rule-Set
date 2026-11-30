@@ -5,6 +5,7 @@ payload:
   - DOMAIN-SUFFIX,whitepages.com
 
   #Firearms
+  - DOMAIN-SUFFIX,lockedloaded.com
   - DOMAIN-SUFFIX,deleonrxgunsandammo.com
   - DOMAIN-SUFFIX,geissele.com
   - DOMAIN-SUFFIX,guns.com
