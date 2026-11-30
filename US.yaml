@@ -5,6 +5,7 @@ payload:
   - DOMAIN-SUFFIX,whitepages.com
 
   #Firearms
+  - DOMAIN-SUFFIX,guns.com
   - DOMAIN-SUFFIX,sportoptics.com
   - DOMAIN-SUFFIX,eurooptic.com
   - DOMAIN-SUFFIX,primaryarms.com
