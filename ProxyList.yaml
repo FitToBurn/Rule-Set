@@ -82,10 +82,11 @@ payload:
 
 #Gemini
   - DOMAIN-SUFFIX,bard.google.com
-  - DOMAIN-SUFFIX,gemini.google
   - DOMAIN-SUFFIX,gemini.google.com
-  - DOMAIN,aisandbox-pa.googleapis.com
-  - DOMAIN,robinfrontend-pa.googleapis.com
+  - DOMAIN-SUFFIX,googleapis.com
+  - DOMAIN-SUFFIX,googleapis.cn
+  - DOMAIN-SUFFIX,gstatic.com
+  - DOMAIN-SUFFIX,signalr.net
 
 #??????????????????????????????????????????
   - DOMAIN-SUFFIX,image.acg.lol
