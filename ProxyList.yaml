@@ -80,14 +80,6 @@ payload:
   - DOMAIN-SUFFIX,cloudfront.net
   - DOMAIN-SUFFIX,cloudflare.com
 
-#Gemini
-  - DOMAIN-SUFFIX,bard.google.com
-  - DOMAIN-SUFFIX,gemini.google.com
-  - DOMAIN-SUFFIX,googleapis.com
-  - DOMAIN-SUFFIX,googleapis.cn
-  - DOMAIN-SUFFIX,gstatic.com
-  - DOMAIN-SUFFIX,signalr.net
-
 #??????????????????????????????????????????
   - DOMAIN-SUFFIX,image.acg.lol
   - DOMAIN-SUFFIX,sankakucomplex.com
