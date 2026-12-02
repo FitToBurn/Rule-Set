@@ -15,6 +15,7 @@ payload:
   
 #SUFFIX
   - DOMAIN-SUFFIX,unity.com
+  - DOMAIN-SUFFIX,unity3d.com
   - DOMAIN-SUFFIX,nintendowifi.net
   - DOMAIN-SUFFIX,nintendo.net
   - DOMAIN-SUFFIX,linkedin.com
