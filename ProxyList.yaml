@@ -12,9 +12,9 @@ payload:
   - DOMAIN,doubibackup.com
   - DOMAIN,api.themoviedb.org
   - DOMAIN,gamestream.nvidia.com
-  - DOMAIN,unity.com
   
 #SUFFIX
+  - DOMAIN-SUFFIX,unity.com
   - DOMAIN-SUFFIX,nintendowifi.net
   - DOMAIN-SUFFIX,nintendo.net
   - DOMAIN-SUFFIX,linkedin.com
