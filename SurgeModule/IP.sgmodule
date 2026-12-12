@@ -1,11 +1,11 @@
 #!name=IP归属地调整
-#!arguments=微博IP:🇨🇳CN
-#!arguments-desc=- 微博IP：[🇨🇳CN, 🇯🇵JP, 🇰🇷KR, 🇼🇸TW, 🇺🇸US]
+#!desc=修改微博，小红书IP
+#!arguments-desc=- IP：[DIRECT, 🇨🇳CN, 🇯🇵JP, 🇰🇷KR, 🇼🇸TW, 🇺🇸US]
 
 [Rule]
-DOMAIN-SUFFIX,weibo.cn,{{{微博IP}}}
-DOMAIN-SUFFIX,weibo.com,{{{微博IP}}}
-DOMAIN-SUFFIX,weibocdn.com,{{{微博IP}}}
-DOMAIN-KEYWORD,weibo,{{{微博IP}}}
+DOMAIN-SUFFIX,weibo.cn,{{{IP}}}
+DOMAIN-SUFFIX,weibo.com,{{{IP}}}
+DOMAIN-SUFFIX,weibocdn.com,{{{IP}}}
+DOMAIN-KEYWORD,weibo,{{{IP}}}
 
 
