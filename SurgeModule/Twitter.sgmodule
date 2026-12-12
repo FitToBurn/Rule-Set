@@ -1,15 +1,13 @@
-#!name=Twitter
+#!name=Twitter AD
 #!category=AdBlock
-#!arguments=X屏蔽中文:false,X中文判定:normal,X白名单:"不屏蔽的账号，多个用竖线分隔",调试日志:false
 
 # Source:justyura/surge-modules
 [Rule]
-# 阻止 X 走 QUIC 协议，确保请求能进入 MITM 解密流程
 AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,x.com)),REJECT
 AND,((PROTOCOL,QUIC),(DOMAIN-SUFFIX,twitter.com)),REJECT
 
 [Script]
-X-Timeline-AdBlock = type=http-response,pattern=^https:\/\/(?:(?:x|twitter)\.com\/i\/api|api\.(?:x|twitter)\.com)\/graphql\/[\w-]+\/(?:\w*Timeline\w*|TweetDetail|ExplorePage|UserTweets\w*|UserMedia|UserHighlightsTweets|Likes|Bookmarks)(?:\?|$),requires-body=1,max-size=5242880,timeout=30,script-update-interval=600,script-path=https://githubusercontent.com"chinese={{{X屏蔽中文}}}&mode={{{X中文判定}}}&allow={{{X白名单}}}&keys=&target=ZH-HANS&translate=off&fallback=off&budget=6&llmkeys=&model=&api=&effort=off&debug={{{调试日志}}}"
+type=http-response,pattern=^https:\/\/(?:(?:x|twitter)\.com\/i\/api|api\.(?:x|twitter)\.com)\/graphql\/[\w-]+\/(?:\w*Timeline\w*|TweetDetail|ExplorePage|UserTweets\w*|UserMedia|UserHighlightsTweets|Likes|Bookmarks)(?:\?|$),requires-body=1,max-size=5242880,timeout=30,script-update-interval=600,script-path=https://githubusercontent.com/justyura/surge-modules/main/scripts/x.js,argument=""chinese=false&mode=normal&allow=""&keys=&target=ZH-HANS&translate=off&fallback=off&budget=6&llmkeys=&model=&api=&effort=off&debug=false"
 
 [MITM]
 hostname = %APPEND% api.x.com, api.twitter.com, x.com, twitter.com
