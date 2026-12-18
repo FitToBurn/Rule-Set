@@ -3,6 +3,7 @@ payload:
   - DOMAIN-SUFFIX,totalwine.com
   - DOMAIN-SUFFIX,experian.com
   - DOMAIN-SUFFIX,whitepages.com
+  - DOMAIN-SUFFIX,microcenter.com
 
   #Firearms
   - DOMAIN-SUFFIX,simmonssportinggoods.com
