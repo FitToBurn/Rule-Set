@@ -1,8 +1,10 @@
-name: Spotify去广告
-desc: Spotify去广告加部分解锁会员功能，音质不能设置为超高，适用于9.1.98版本及以后。
-icon: https://img.icons8.com/?size=100&id=ZuQiaFCa1vXe&format=png&color=000000
-category: AdBlock
-date: '2026-11-23'
+name: Spotify AD
+# Source: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/surge/spot-new.module
+# Last Update: 26.11.23
+
+rules:
+  # Spotify QUIC uses UDP; block matching UDP traffic so clients can fall back to TCP.
+  - AND,((DOMAIN-SUFFIX,spotify.com),(NETWORK,UDP)),REJECT
 
 http:
   mitm:
@@ -72,6 +74,3 @@ script-providers:
   spotify-home-no-ad:
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoHomeAd.js
     interval: 86400
-
-# Surge rule equivalent: AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
-# Stash equivalent is represented as a normal rule in the configuration, which override files do not merge into the rule list.

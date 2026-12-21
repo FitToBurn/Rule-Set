@@ -1,6 +1,7 @@
-name: '微博 AD'
-desc: '移除微博开屏及信息流广告'
-category: AdBlock
+name: 微博 AD
+# Source 开屏广告: https://github.com/zmqcherish/proxy-script/blob/main/weibo.sgmodule
+# Source 推流广告: https://github.com/yichahucha/surge/tree/master
+
 
 http:
   mitm:
