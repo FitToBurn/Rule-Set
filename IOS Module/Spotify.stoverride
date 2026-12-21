@@ -11,7 +11,7 @@ rules:
 http:
   mitm:
     - spclient.wg.spotify.com
-    - '*.spclient.spotify.com'
+    - '*spclient.spotify.com'
 
   # Surge [Header Rewrite]：删除匹配请求中的 If-None-Match 请求头。
   header-rewrite:
