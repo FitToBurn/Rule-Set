@@ -1,26 +1,24 @@
-name: Spotify AD
-# Source: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/surge/spot-new.module
-# Last Update: 26.11.23
+name: Spotify去广告
+desc: Spotify去广告加部分解锁会员功能，音质不能设置为超高，适用于9.1.98版本及以后。
+icon: https://img.icons8.com/?size=100&id=ZuQiaFCa1vXe&format=png&color=000000
+category: AdBlock
+date: '2026-11-23'
 
-rules:
-  # 仅拒绝 Spotify 的 QUIC 流量，不拦截其余 UDP。
-  #- AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
-  - DOMAIN,aet.spotify.com,REJECT
 http:
   mitm:
     - spclient.wg.spotify.com
     - '*.spclient.spotify.com'
-  request:
-    # Surge Header Rewrite: delete conditional cache headers
-    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/nebula/v./configuration/attributes header-del if-none-match
-    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/remote-config-resolver/v./configuration header-del if-none-match
-  response:
-    # Reject these URLs
+  url-rewrite:
+    # Reject aet.spotify.com and Spotify endpoints from the original module
+    - ^https?://aet\.spotify\.com - reject
     - ^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon - reject
     # Hide discovery content in the playback UI
     - ^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/watch-feed-entrypoints/v./discovery-from-seed - reject
     # Hide the AI DJ URL
     - ^https://.*37i9dQZF1EYkqdzj48dyYq - reject
+    # Remove If-None-Match request header on these endpoints (Stash header rewrite strategy)
+    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/nebula/v./configuration/attributes header-del if-none-match
+    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/remote-config-resolver/v./configuration header-del if-none-match
   script:
     - name: spotify-search-no-ad
       match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse
@@ -74,3 +72,4 @@ script-providers:
   spotify-home-no-ad:
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoHomeAd.js
     interval: 86400
+
