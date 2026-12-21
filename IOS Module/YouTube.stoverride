@@ -1,0 +1,68 @@
+name: 'YouTube (Music) Enhance'
+desc: '适用于 YouTube 和 YouTube Music。可在覆写参数中调整界面按钮、字幕翻译和调试模式。'
+homepage: 'https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule'
+
+arguments-version: 1
+arguments:
+  blockUpload:
+    type: switch
+    title: '屏蔽上传按钮'
+    default: true
+  blockImmersive:
+    type: switch
+    title: '屏蔽选段按钮'
+    default: true
+  blockShorts:
+    type: switch
+    title: '屏蔽Shorts按钮'
+    default: false
+  captionLang:
+    type: input
+    title: '字幕翻译语言'
+    description: '填写语言代码，例如 zh-CN、zh-TW 或 en。填 off 关闭字幕翻译。'
+    required: true
+    default: 'off'
+  debug:
+    type: switch
+    title: '启用调试模式'
+    default: false
+
+http:
+  mitm: #!append
+    - '*.googlevideo.com'
+    - 'youtubei.googleapis.com'
+
+  script:
+    - name: 'youtube.response'
+      match: '^https://youtubei\.googleapis\.com/(youtubei/v1/(browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|get_watch|log_event|config))(\?(.*))?$'
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: -1
+      argument: '{"captionLang":${args.captionLang|json},"blockUpload":${args.blockUpload|json},"blockImmersive":${args.blockImmersive|json},"blockShorts":${args.blockShorts|json},"debug":${args.debug|json}}'
+
+    - name: 'youtube.request.init'
+      match: '^https?://[\w-]+\.googlevideo\.com/initplayback.+&ack.*'
+      type: request
+      require-body: true
+      binary-mode: true
+      max-size: -1
+      argument: '{"captionLang":${args.captionLang|json}}'
+
+    - name: 'youtube.request.log_event'
+      match: '^https://youtubei\.googleapis\.com/youtubei/v1/log_event'
+      type: request
+      require-body: true
+      binary-mode: true
+      max-size: -1
+
+script-providers:
+  'youtube.response':
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js
+    interval: 86400
+  'youtube.request.init':
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+    interval: 86400
+  'youtube.request.log_event':
+    url: https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+    interval: 86400

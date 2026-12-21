@@ -1,0 +1,32 @@
+name: 'RevenueCat 通用解锁'
+desc: '第三方转发默认关闭。开启后，收据、订阅和优惠请求可能包含购买凭据或用户标识，会转发至 rc-backup.lovebabyforever.workers.dev。'
+author: 'langkhach270389'
+homepage: 'https://github.com/githubdulong/Script/blob/master/Surge/Revenuecat.sgmodule'
+
+# 关闭时使用保留域名后缀 .invalid，避免匹配原服务的请求和 MitM 主机。
+arguments-version: 1
+arguments:
+  serviceSuffix:
+    type: select
+    title: '第三方转发'
+    description: '仅在信任 rc-backup.lovebabyforever.workers.dev 处理购买凭据和用户标识时开启。'
+    default: 'invalid'
+    options:
+      - value: 'invalid'
+        label: '关闭'
+      - value: 'com'
+        label: '转发至 rc-backup.lovebabyforever.workers.dev'
+
+http:
+  mitm: #!append
+    - 'api.revenuecat.${args.serviceSuffix}'
+    - 'isi.csan.goodnotes.${args.serviceSuffix}'
+
+  header-rewrite:
+    - '^https://(api\.revenuecat|isi\.csan\.goodnotes)\.${args.serviceSuffix}/.+ request-del if-modified-since'
+    - '^https://(api\.revenuecat|isi\.csan\.goodnotes)\.${args.serviceSuffix}/.+ request-del if-none-match'
+    - '^https://(api\.revenuecat|isi\.csan\.goodnotes)\.${args.serviceSuffix}/.+ request-del X-RevenueCat-ETag'
+    - '^https://(api\.revenuecat|isi\.csan\.goodnotes)\.${args.serviceSuffix}/.+ request-del x-revenuecat-etag'
+
+  url-rewrite:
+    - '^https://(api\.revenuecat|isi\.csan\.goodnotes)\.${args.serviceSuffix}/.+/(receipts$|subscribers/[^/]+$|offers$) https://rc-backup.lovebabyforever.workers.dev transparent'
