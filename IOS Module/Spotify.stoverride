@@ -1,8 +1,6 @@
-name: Spotify去广告
-desc: Spotify去广告加部分解锁会员功能，音质不能设置为超高，适用于9.1.98版本及以后。
-icon: https://img.icons8.com/?size=100&id=ZuQiaFCa1vXe&format=png&color=000000
-category: AdBlock
-date: '2026-11-23'
+name: Spotify AD
+# Source: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/surge/spot-new.module
+# Last Update: 26.11.23
 
 http:
   mitm:
@@ -21,35 +19,35 @@ http:
     - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/remote-config-resolver/v./configuration request-del if-none-match
   script:
     - name: spotify-search-no-ad
-      match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse
+      match: ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse
       type: response
       require-body: true
       binary-mode: true
       max-size: 204800
       timeout: 10
     - name: spotify-protocol-config
-      match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|nebula/v1/configuration/attributes)(\?.*)?$
+      match: ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|nebula\/v1\/configuration\/attributes)(\?.*)?$
       type: response
       require-body: true
       binary-mode: true
       max-size: 204800
       timeout: 10
     - name: spotify-scroll-no-ad
-      match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/scrollsita/v./scroll/spotify
+      match: ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify
       type: response
       require-body: true
       binary-mode: true
       max-size: 204800
       timeout: 10
     - name: spotify-remote-config
-      match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/remote-config-resolver/v./configuration
+      match: ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/remote-config-resolver\/v.\/configuration
       type: response
       require-body: true
       binary-mode: true
       max-size: 204800
       timeout: 10
     - name: spotify-home-no-ad
-      match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/casita/v./home/default
+      match: ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/default
       type: response
       require-body: true
       binary-mode: true
