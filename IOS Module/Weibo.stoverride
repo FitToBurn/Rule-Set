@@ -4,29 +4,26 @@ name: 微博 AD
 
 
 http:
-  mitm:
+  mitm: #!append
     - api.weibo.cn
     - mapi.weibo.com
     - '*.uve.weibo.com'
+
   script:
-    - name: weibo-launch-ad
-      match: ^https?://(sdk|wb)app\.uve\.weibo\.com/interface/sdk/sdkad\.php
+    - name: weibo-ad-launch
+      match: '^https?://(sdk|wb)app\.uve\.weibo\.com(/interface/sdk/sdkad\.php|/wbapplua/wbpullad\.lua)'
       type: response
       require-body: true
-    - name: weibo-launch-ad
-      match: ^https?://(sdk|wb)app\.uve\.weibo\.com/wbapplua/wbpullad\.lua
-      type: response
-      require-body: true
-    - name: weibo-feed-ad
-      match: ^https?://m?api\.weibo\.c(n|om)/2/(messageflow/notice|search/(container_timeline|finder)|statuses/(container_timeline_hot|container_timeline_unread|container_timeline|unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist)|video/tiny_stream_video_list|photo/info|remind/unread_count)
+    - name: weibo-ad-feed
+      match: '^https?://m?api\.weibo\.c(n|om)/2/(messageflow/notice|search/(container_timeline|finder)|statuses/(container_timeline_hot|container_timeline_unread|container_timeline|unread|extend|positives/get|(friends|video)(/|_)(mix)?timeline)|stories/(video_stream|home_list)|(groups|fangle)/timeline|profile/statuses|comments/build_comments|photo/recommend_list|service/picfeed|searchall|cardlist|page|!/(photos/pic_recommend_status|live/media_homelist)|video/tiny_stream_video_list|photo/info|remind/unread_count)'
       type: response
       require-body: true
       max-size: -1
 
 script-providers:
-  weibo-launch-ad:
+  weibo-ad-launch:
     url: https://raw.githubusercontent.com/zmqcherish/proxy-script/main/weibo_launch.js
     interval: 86400
-  weibo-feed-ad:
+  weibo-ad-feed:
     url: https://raw.githubusercontent.com/yichahucha/surge/master/wb_ad.js
     interval: 86400

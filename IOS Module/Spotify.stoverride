@@ -3,33 +3,30 @@ name: Spotify AD
 # Last Update: 26.11.23
 
 rules:
-  # Surge 原模块中此条是注释，保持关闭。
-  # - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
-  # 原模块启用的 DOMAIN,aet.spotify.com,REJECT
   - DOMAIN,aet.spotify.com,REJECT
+  # - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
 
 http:
-  mitm:
+  mitm: #!append
     - spclient.wg.spotify.com
     - '*spclient.spotify.com'
 
-  # Surge [Header Rewrite]：删除匹配请求中的 If-None-Match 请求头。
   header-rewrite:
     - '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/nebula/v./configuration/attributes request-del if-none-match'
     - '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/remote-config-resolver/v./configuration request-del if-none-match'
 
-  # Surge [URL Rewrite]：拒绝匹配的请求。
   url-rewrite:
     - '^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon - reject'
-    # 屏蔽播放界面的探索内容显示（原模块启用）
+    # 屏蔽播放界面的探索内容
     - '^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/watch-feed-entrypoints/v./discovery-from-seed - reject'
-    # 原模块中会员信息隐藏规则以 # 开头，保持关闭：
+    # 隐藏设置中的会员信息，默认关闭
     # - '^https://.*-spclient\.spotify\.com(:443)?/pam-view-service/ - reject'
-    # 屏蔽 AI DJ URL（原模块启用）
+    # 屏蔽 AI DJ
     - '^https://.*37i9dQZF1EYkqdzj48dyYq - reject'
 
   script:
-    - name: spotify-search-no-ad
+    # 搜索广告
+    - name: 'search_noAd'
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse'
       type: response
       require-body: true
@@ -37,7 +34,8 @@ http:
       max-size: 204800
       timeout: 10
 
-    - name: spotify-protocol-config
+    # 账号属性
+    - name: '261110_spotifyProto'
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/(bootstrap/v1/bootstrap|nebula/v1/configuration/attributes)(\?.*)?$'
       type: response
       require-body: true
@@ -45,7 +43,8 @@ http:
       max-size: 204800
       timeout: 10
 
-    - name: spotify-scroll-no-ad
+    # 滚动广告
+    - name: 'scroll_noAd'
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/scrollsita/v./scroll/spotify'
       type: response
       require-body: true
@@ -53,7 +52,8 @@ http:
       max-size: 204800
       timeout: 10
 
-    - name: spotify-remote-config
+    # 远程配置
+    - name: 'remote_spotify'
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/remote-config-resolver/v./configuration'
       type: response
       require-body: true
@@ -61,7 +61,8 @@ http:
       max-size: 204800
       timeout: 10
 
-    - name: spotify-home-no-ad
+    # 首页广告
+    - name: 'home_noAd'
       match: '^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/casita/v./home/default'
       type: response
       require-body: true
@@ -70,22 +71,18 @@ http:
       timeout: 10
 
 script-providers:
-  spotify-search-no-ad:
+  'search_noAd':
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoSearchAd.js
     interval: 86400
-
-  spotify-protocol-config:
+  '261110_spotifyProto':
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/261110-spot.js
     interval: 86400
-
-  spotify-scroll-no-ad:
+  'scroll_noAd':
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoScrollAd.js
     interval: 86400
-
-  spotify-remote-config:
+  'remote_spotify':
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-remote.js
     interval: 86400
-
-  spotify-home-no-ad:
+  'home_noAd':
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoHomeAd.js
     interval: 86400
