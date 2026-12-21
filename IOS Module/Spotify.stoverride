@@ -4,8 +4,8 @@ name: Spotify AD
 
 rules:
   # 仅拒绝 Spotify 的 QUIC 流量，不拦截其余 UDP。
-  - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
-
+  #- AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+  - DOMAIN,aet.spotify.com,REJECT
 http:
   mitm:
     - spclient.wg.spotify.com
