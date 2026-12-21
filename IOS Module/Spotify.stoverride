@@ -16,9 +16,9 @@ http:
     - ^https://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/watch-feed-entrypoints/v./discovery-from-seed - reject
     # Hide the AI DJ URL
     - ^https://.*37i9dQZF1EYkqdzj48dyYq - reject
-    # Remove If-None-Match request header on these endpoints (Stash header rewrite strategy)
-    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/nebula/v./configuration/attributes header-del if-none-match
-    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/remote-config-resolver/v./configuration header-del if-none-match
+  header-rewrite:
+    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/nebula/v./configuration/attributes request-del if-none-match
+    - ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com)(:443)?/remote-config-resolver/v./configuration request-del if-none-match
   script:
     - name: spotify-search-no-ad
       match: ^https://(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)/browsita/v./browse
@@ -72,4 +72,3 @@ script-providers:
   spotify-home-no-ad:
     url: https://raw.githubusercontent.com/Amlabort/MY_clash/refs/heads/main/files/lpx/js/spot-NoHomeAd.js
     interval: 86400
-
