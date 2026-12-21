@@ -3,8 +3,8 @@ name: Spotify AD
 # Last Update: 26.11.23
 
 rules:
-  # Spotify QUIC uses UDP; block matching UDP traffic so clients can fall back to TCP.
-  - AND,((DOMAIN-SUFFIX,spotify.com),(NETWORK,UDP)),REJECT
+  # 仅拒绝 Spotify 的 QUIC 流量，不拦截其余 UDP。
+  - AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
 
 http:
   mitm:
