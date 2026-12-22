@@ -59,6 +59,7 @@ payload:
   - DOMAIN-SUFFIX,qualys.com
   - DOMAIN-SUFFIX,newlearner.site
   - DOMAIN-SUFFIX,docker.io
+  - DOMAIN-SUFFIX,ghcr.io
 
 #JP
   - DOMAIN-SUFFIX,getchu.com
