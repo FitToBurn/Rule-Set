@@ -1,6 +1,6 @@
 name: Spotify AD
+desc: Last Update: 26.11.23
 # Source: https://github.com/Amlabort/MY_clash/blob/main/files/surge/spot-new.module
-# Last Update: 26.11.23
 
 rules:
   - DOMAIN,aet.spotify.com,REJECT
