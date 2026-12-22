@@ -1,4 +1,4 @@
-name: 'RevenueCat 通用解锁'
+name: 'RevenueCat'
 # Source: https://github.com/githubdulong/Script/blob/master/Surge/Revenuecat.sgmodule
 
 # 关闭时使用保留域名后缀 .invalid，避免匹配原服务的请求和 MitM 主机。

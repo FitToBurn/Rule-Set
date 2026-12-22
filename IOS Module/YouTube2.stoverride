@@ -1,6 +1,5 @@
-name: "YouTube · 广告过滤与播放设置"
+name: "YouTube2"
 desc: "适用于 iOS 版 Stash 5.0+。需启用 HTTPS 解密并信任本机 CA。可在覆写参数中调整播放和界面选项。"
-category: gholts
 author: "gholts / Maasea"
 homepage: "https://github.com/githubdulong/Script/blob/master/Surge/YouTube.sgmodule"
 # Stash conversion · Original module: githubdulong/Script · Based on Maasea (Apache-2.0).

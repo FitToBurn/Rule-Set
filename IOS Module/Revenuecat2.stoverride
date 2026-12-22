@@ -1,4 +1,4 @@
-name: "RevenueCat · 独立覆写"
+name: "Revenuecat2"
 desc: "从 Guding88 的 APP 合集中提取，仅包含 api.revenuecat.com 的请求与响应规则。依赖远程脚本。"
 author: "Guding88"
 homepage: "https://github.com/Guding88/Script/blob/main/APPheji_Guding.stoverride"
