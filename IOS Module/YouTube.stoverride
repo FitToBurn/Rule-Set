@@ -1,6 +1,5 @@
 name: 'YouTube (Music) Enhance'
-desc: '适用于 YouTube 和 YouTube Music。可在覆写参数中调整界面按钮、字幕翻译和调试模式。'
-homepage: 'https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule'
+# Source: https://github.com/Maasea/sgmodule/blob/master/YouTube.Enhance.sgmodule
 
 arguments-version: 1
 arguments:
